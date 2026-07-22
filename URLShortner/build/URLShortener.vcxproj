@@ -425,6 +425,9 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="D:\CPP\URLShortner\src\database\Database.cpp" />
     <ClCompile Include="D:\CPP\URLShortner\src\models\Url.cpp" />
     <ClCompile Include="D:\CPP\URLShortner\src\repositories\UrlRepository.cpp" />
+    <ClCompile Include="D:\CPP\URLShortner\src\services\UrlService.cpp" />
+    <ClCompile Include="D:\CPP\URLShortner\src\utils\ShortCodeGenerator.cpp" />
+    <ClCompile Include="D:\CPP\URLShortner\src\controllers\UrlController.cpp" />
     <Natvis Include="D:\Tools\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_json.natvis">
     </Natvis>
   </ItemGroup>

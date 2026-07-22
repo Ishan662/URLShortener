@@ -2,6 +2,8 @@
 #include <nlohmann/json.hpp>
 #include "Database/Database.h"
 #include "repositories/UrlRepository.h"
+#include "services/UrlService.h"
+#include "controllers/UrlController.h"
 
 using json = nlohmann::json;
 
@@ -10,22 +12,15 @@ int main()
 	Database database;
 
 	UrlRepository repository(database);
-	repository.saveUrl(
-		"https://www.google.com",
-		"abc123"
-	);
-	crow::SimpleApp app;
 	
+	UrlService service(repository);
 
-	CROW_ROUTE(app,"/")
-		([]() {
-		json response;
+	UrlController controller(service);
 
-		response["status"] = "success";
-		response["message"] = "URL Shortner API running.";
+	crow::SimpleApp app;
 
-		return crow::response(response.dump());
-		});
+	controller.registerRoutes(app);
+	
 
 	app.port(18080)
 		.multithreaded()

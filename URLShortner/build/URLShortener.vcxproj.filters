@@ -13,6 +13,15 @@
     <ClCompile Include="D:\CPP\URLShortner\src\repositories\UrlRepository.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="D:\CPP\URLShortner\src\services\UrlService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\CPP\URLShortner\src\utils\ShortCodeGenerator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\CPP\URLShortner\src\controllers\UrlController.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="D:\CPP\URLShortner\CMakeLists.txt" />

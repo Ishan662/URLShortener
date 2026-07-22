@@ -17,6 +17,9 @@ add_executable(
     src/database/Database.cpp
     src/models/Url.cpp
     src/repositories/UrlRepository.cpp
+    src/services/UrlService.cpp
+    src/utils/ShortCodeGenerator.cpp
+    src/controllers/UrlController.cpp
 )
 
 target_include_directories(URLShortener PRIVATE src)

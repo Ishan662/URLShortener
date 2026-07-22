@@ -13,4 +13,6 @@ public:
 
 	bool saveUrl(const std::string& originalUrl,
 		const std::string& shortCode);
+	
+	bool shortCodeExists(const std::string& shortCode);
 };
