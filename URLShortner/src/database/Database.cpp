@@ -12,6 +12,7 @@ Database::Database()
 	if (result)
 	{
 		std::cout << "Database connection Failed.\n";
+		std::cout << sqlite3_errmsg(db) << std::endl;
 	}
 	else {
 		std::cout << "Database connected Successfully.\n";
@@ -30,7 +31,7 @@ sqlite3* Database::getConnection()
 	return db;
 }
 
-void Database::CreateTables()
+void Database::createTables()
 {
 	const char* sql = R"(
     
@@ -61,5 +62,8 @@ void Database::CreateTables()
 	if (result != SQLITE_OK)
 	{
 		std::cout << "Table creation failed.\n";
+		std::cout << errorMessage << std::endl;
+
+		sqlite3_free(errorMessage);
 	}
 }

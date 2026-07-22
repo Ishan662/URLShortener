@@ -5,7 +5,7 @@
 
 class Database
 {
-private: sqlite3* db;
+private: sqlite3* db = nullptr;
 
 public:
 	Database();

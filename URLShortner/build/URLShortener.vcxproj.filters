@@ -10,6 +10,9 @@
     <ClCompile Include="D:\CPP\URLShortner\src\models\Url.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="D:\CPP\URLShortner\src\repositories\UrlRepository.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="D:\CPP\URLShortner\CMakeLists.txt" />
