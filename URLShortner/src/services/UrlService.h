@@ -12,5 +12,7 @@ public:
 	UrlService(UrlRepository& repository);
 
 	std::string createShortUrl(const std::string& originalUrl);
+
+	Url getUrlByShortCode(const std::string& shortCode);
 };
 

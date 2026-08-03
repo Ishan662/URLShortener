@@ -4,13 +4,15 @@ Url::Url(
 	int id,
 	std::string originalUrl,
 	std::string shortCode,
-	int clicks
+	int clicks,
+	std::string createdAt
 )
 {
 	this->id = id;
 	this->originalUrl = originalUrl;
 	this->shortCode = shortCode;
 	this->clicks = clicks;
+	this->createdAt = createdAt;
 }
 
 int Url::getId()
@@ -31,4 +33,9 @@ std::string Url::getShortCode()
 int Url::getClicks()
 {
 	return clicks;
+}
+
+std::string Url::getCreatedAt()
+{
+	return createdAt;
 }

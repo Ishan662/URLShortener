@@ -19,3 +19,14 @@ std::string UrlService::createShortUrl(const std::string& originalUrl)
 	}
 	return "";
 }
+
+Url UrlService::getUrlByShortCode(const std::string& shortCode)
+{
+	// Throws std::runtime_error if not found — caught by the controller.
+	Url url = repository.findByShortCode(shortCode);
+
+	// Only count the click once we know the code is valid.
+	repository.incrementClicks(shortCode);
+
+	return url;
+}

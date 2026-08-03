@@ -2,6 +2,7 @@
 
 #include<string>
 #include "database/Database.h"
+#include "models/Url.h"
 
 class UrlRepository
 {
@@ -15,4 +16,8 @@ public:
 		const std::string& shortCode);
 	
 	bool shortCodeExists(const std::string& shortCode);
+
+	Url findByShortCode(const std::string& shortCode);
+
+	bool incrementClicks(const std::string& shortCode);
 };
