@@ -1,3 +1,0 @@
-D:/CPP/URLShortner/build/CMakeFiles/URLShortener.dir
-D:/CPP/URLShortner/build/CMakeFiles/ALL_BUILD.dir
-D:/CPP/URLShortner/build/CMakeFiles/ZERO_CHECK.dir
