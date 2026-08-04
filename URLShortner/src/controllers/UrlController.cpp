@@ -11,7 +11,6 @@ using json = nlohmann::json;
 
 namespace
 {
-    // Hardcoded until the Config class lands; both belong there.
     const std::string SELF_HOST = "localhost:18080";
     const std::string BASE_URL = "http://localhost:18080/";
 
@@ -26,7 +25,6 @@ namespace
     }
 
 
-    // Every failure leaves through here so clients see one error shape.
     crow::response makeError(
         int status,
         const std::string& error,
@@ -111,7 +109,6 @@ void UrlController::registerRoutes(crow::SimpleApp& app)
                 std::string shortCode =
                     service.createShortUrl(validation.normalized);
 
-                // The service reports a failed insert as an empty code.
                 if (shortCode.empty())
                 {
                     return makeError(
@@ -142,7 +139,6 @@ void UrlController::registerRoutes(crow::SimpleApp& app)
                     Url url =
                         service.getUrlByShortCode(shortCode);
 
-                    // 302 redirect needs a Location header, not a body.
                     crow::response redirect(302);
 
                     redirect.set_header(

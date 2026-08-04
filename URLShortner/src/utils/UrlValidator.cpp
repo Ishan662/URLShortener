@@ -59,9 +59,7 @@ namespace
 		return toLower(text).rfind(prefix, 0) == 0;
 	}
 
-	// Reads one dotted part the way inet_aton does: 0x1f is hex, 017 is
-	// octal, 31 is decimal. Attackers rely on this to disguise addresses,
-	// so we have to decode it the same way the network stack will.
+
 	bool parseAddressPart(const std::string& part, uint64_t& value)
 	{
 		if (part.empty())
@@ -123,8 +121,7 @@ namespace
 		return true;
 	}
 
-	// Accepts every shorthand inet_aton does, so "127.0.0.1", "2130706433",
-	// "0x7f.1" and "127.1" all collapse to the same address.
+
 	bool parseIpv4(const std::string& hostname, uint32_t& address)
 	{
 		std::vector<std::string> parts;
@@ -164,7 +161,6 @@ namespace
 			values.push_back(value);
 		}
 
-		// The final part absorbs whatever bytes the leading parts left over.
 		size_t leading = values.size() - 1;
 
 		uint64_t remainder = values.back();
@@ -198,31 +194,23 @@ namespace
 		const uint32_t second = (address >> 16) & 0xFF;
 		const uint32_t third = (address >> 8) & 0xFF;
 
-		// 0.0.0.0/8 — "this network", and 0.0.0.0 reaches localhost on Linux.
 		if (first == 0) return true;
 
-		// 10/8, 172.16/12, 192.168/16 — RFC 1918 private networks.
 		if (first == 10) return true;
 		if (first == 172 && second >= 16 && second <= 31) return true;
 		if (first == 192 && second == 168) return true;
 
-		// 127/8 — loopback.
 		if (first == 127) return true;
 
-		// 169.254/16 — link-local, and 169.254.169.254 is the cloud
-		// metadata endpoint that hands out instance credentials.
+
 		if (first == 169 && second == 254) return true;
 
-		// 100.64/10 — carrier-grade NAT.
 		if (first == 100 && second >= 64 && second <= 127) return true;
 
-		// 192.0.0/24 — IETF protocol assignments.
 		if (first == 192 && second == 0 && third == 0) return true;
 
-		// 198.18/15 — benchmarking.
 		if (first == 198 && (second == 18 || second == 19)) return true;
 
-		// 224/4 multicast, 240/4 reserved, 255.255.255.255 broadcast.
 		if (first >= 224) return true;
 
 		return false;
@@ -232,7 +220,6 @@ namespace
 	{
 		std::string candidate = address;
 
-		// Drop any "%eth0" zone identifier.
 		size_t zone = candidate.find('%');
 
 		if (zone != std::string::npos)
@@ -240,10 +227,8 @@ namespace
 			candidate = candidate.substr(0, zone);
 		}
 
-		// Unspecified and loopback.
 		if (candidate == "::" || candidate == "::1") return true;
 
-		// fc00::/7 unique local, fe80::/10 link-local.
 		if (candidate.rfind("fc", 0) == 0) return true;
 		if (candidate.rfind("fd", 0) == 0) return true;
 
@@ -252,7 +237,6 @@ namespace
 		if (candidate.rfind("fea", 0) == 0) return true;
 		if (candidate.rfind("feb", 0) == 0) return true;
 
-		// IPv4-mapped or compatible, e.g. "::ffff:127.0.0.1".
 		size_t lastColon = candidate.rfind(':');
 
 		if (lastColon != std::string::npos
@@ -304,7 +288,6 @@ std::string UrlValidator::stripPort(const std::string& authority)
 		return "";
 	}
 
-	// Bracketed IPv6 literal, e.g. "[::1]:8080".
 	if (authority.front() == '[')
 	{
 		size_t closing = authority.find(']');
@@ -324,7 +307,6 @@ std::string UrlValidator::stripPort(const std::string& authority)
 		return authority;
 	}
 
-	// Only strip it when everything after the colon is a port number.
 	std::string port = authority.substr(colon + 1);
 
 	for (char character : port)
@@ -342,8 +324,7 @@ bool UrlValidator::isBlockedHost(const std::string& hostname)
 {
 	std::string candidate = toLower(hostname);
 
-	// A trailing dot is a valid fully qualified name, so "127.0.0.1." and
-	// "localhost." have to be normalised before the checks below.
+
 	while (!candidate.empty() && candidate.back() == '.')
 	{
 		candidate.pop_back();
@@ -443,8 +424,7 @@ UrlValidator::Result UrlValidator::validate(
 		return { false, "URL must not point back at this server." };
 	}
 
-	// Without this the shortener will happily hand out links to loopback,
-	// private networks and the cloud metadata endpoint.
+
 	if (blockPrivateHosts && isBlockedHost(stripPort(host)))
 	{
 		return {
