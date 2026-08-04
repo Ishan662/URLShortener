@@ -19,6 +19,7 @@ add_executable(
     src/repositories/UrlRepository.cpp
     src/services/UrlService.cpp
     src/utils/ShortCodeGenerator.cpp
+    src/utils/UrlValidator.cpp
     src/controllers/UrlController.cpp
 )
 
